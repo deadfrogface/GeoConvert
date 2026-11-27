@@ -1,0 +1,19 @@
+{
+  "project": "GeoConvert",
+  "stage": "Veröffentlicht",
+  "updated": "2026-11-27T09:07:00.000Z",
+  "now": "Version 1.0.1 ist fertig; gerade keine aktive Arbeit.",
+  "version": "1.0.1",
+  "next": [],
+  "blockers": [],
+  "tagline": "Koordinaten umrechnen (WGS84 → Dezimalgrad oder UTM), lokal unter Windows.",
+  "color": "#8c837a",
+  "icon": "lucide:map",
+  "log": [
+    {
+      "date": "2026-11-27",
+      "summary": "Statusdatei für DFF Studios angelegt (Stand, nächste Schritte, Aussehen).",
+      "by": "Claude Code"
+    }
+  ]
+}
