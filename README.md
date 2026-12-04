@@ -36,7 +36,7 @@ If you want to run the app locally or build the installer yourself:
 ```bash
 git clone https://github.com/deadfrogface/GeoConvert.git
 cd GeoConvert
-npm install
+npm ci         # Install exact versions from package-lock.json
 npm start      # Start app
 npm run build  # Build installer in dist/
 ```
@@ -49,6 +49,6 @@ npm run build  # Build installer in dist/
 |------|--------|
 | **End user:** use the ready-made app | [Releases](https://github.com/deadfrogface/GeoConvert/releases) → download **GeoConvert Setup x.x.x.exe** → double-click → install. **No additional software required.** |
 | **Maintainer:** provide the installer | Create a new release (with tag) → publish → GitHub builds the `.exe` and attaches it. **No Node.js required.** |
-| **Developer:** build/run app locally | Install Node.js → `npm install` → `npm start` / `npm run build`. |
+| **Developer:** build/run app locally | Install Node.js → `npm ci` → `npm start` / `npm run build`. |
 
 The application runs fully offline; no external APIs or libraries are used for coordinate conversion.
