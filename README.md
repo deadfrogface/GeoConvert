@@ -29,15 +29,36 @@ You do **not** need to install Node.js. The Windows installer is built by **GitH
 
 ---
 
-## For developers (with Node.js)
+## Starten (for developers, with Node.js)
 
-If you want to run the app locally or build the installer yourself:
+If you want to run the app locally or build the installer yourself. Tested on Windows 11 with Node.js 24; CI builds with Node.js 20.
+
+**1. Get the code and install the dependencies**
 
 ```bash
 git clone https://github.com/deadfrogface/GeoConvert.git
 cd GeoConvert
 npm install
-npm start      # Start app
+```
+
+> **Note:** `npm ci` is the usual choice for a clean install, but it currently **fails** because the repository has no `package-lock.json` (`npm ci` requires one). Use `npm install` until a lockfile is committed. `npm install` also creates a `package-lock.json` locally; it is not tracked by git.
+
+**2. Start the app**
+
+```bash
+npm start
+```
+
+This opens the GeoConvert window (Electron). Nothing else needs to run; the app works offline.
+
+**Troubleshooting:** If `npm start` fails with `TypeError: Cannot read properties of undefined (reading 'whenReady')`, the environment variable `ELECTRON_RUN_AS_NODE` is set. Electron then runs as plain Node.js. Remove it for this shell and start again:
+
+- PowerShell: `Remove-Item Env:ELECTRON_RUN_AS_NODE; npm start`
+- cmd: `set ELECTRON_RUN_AS_NODE= && npm start`
+
+**Build the installer (optional)**
+
+```bash
 npm run build  # Build installer in dist/
 ```
 

@@ -1,15 +1,23 @@
 {
   "project": "GeoConvert",
   "stage": "Veröffentlicht",
-  "updated": "2026-11-27T09:07:00.000Z",
-  "now": "Version 1.0.1 ist fertig; gerade keine aktive Arbeit.",
+  "updated": "2026-12-04T19:10:00.000Z",
+  "now": "README um Abschnitt „Starten“ ergänzt (npm install und npm start, geprüft); gerade keine aktive Arbeit.",
   "version": "1.0.1",
-  "next": [],
+  "next": [
+    "package-lock.json committen, damit npm ci funktioniert, und README danach auf npm ci umstellen",
+    "Tests ergänzen (im Repo gibt es noch keine)"
+  ],
   "blockers": [],
   "tagline": "Koordinaten umrechnen (WGS84 → Dezimalgrad oder UTM), lokal unter Windows.",
   "color": "#8c837a",
   "icon": "lucide:map",
   "log": [
+    {
+      "date": "2026-12-04",
+      "summary": "README: Abschnitt „Starten“ mit npm install und npm start ergänzt; npm ci scheitert ohne package-lock.json, deshalb npm install dokumentiert.",
+      "by": "Claude Code"
+    },
     {
       "date": "2026-11-27",
       "summary": "Statusdatei für DFF Studios angelegt (Stand, nächste Schritte, Aussehen).",
