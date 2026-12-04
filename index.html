@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GeoConvert</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,10 +23,7 @@
 
     <div class="input-group">
       <label for="target">Target format</label>
-      <select id="target">
-        <option value="dd">Decimal Degrees</option>
-        <option value="utm">UTM</option>
-      </select>
+      <select id="target"></select>
     </div>
 
     <button type="button" id="convert">Convert</button>
@@ -34,7 +32,11 @@
     <div id="result" class="result"></div>
   </div>
 
-  <script src="converter.js"></script>
+  <script src="modules/geo/shared/wgs84.js"></script>
+  <script src="modules/geo/formats/dd.js"></script>
+  <script src="modules/geo/formats/utm.js"></script>
+  <script src="modules/geo/input.js"></script>
+  <script src="modules/geo/index.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>

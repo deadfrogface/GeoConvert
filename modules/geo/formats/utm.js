@@ -1,17 +1,12 @@
 /**
- * Coordinate conversion (local, WGS84).
- * No external libraries – formulas per USGS/standard UTM.
+ * Format: UTM (WGS84, Formeln nach USGS). Vertrag wie dd.js.
  */
-
 (function (global) {
   'use strict';
 
-  const WGS84 = {
-    a: 6378137,
-    f: 1 / 298.257223563
-  };
-
-  const DEG2RAD = Math.PI / 180;
+  const W = typeof module !== 'undefined' && module.exports ? require('../shared/wgs84') : global.GeoParts.wgs84;
+  const WGS84 = W.WGS84;
+  const DEG2RAD = W.DEG2RAD;
   const UTM_K0 = 0.9996;
   const UTM_FE = 500000;
   const UTM_FN_NORTH = 0;
@@ -21,32 +16,17 @@
     return deg * DEG2RAD;
   }
 
-  /**
-   * Format Lat/Lon as Decimal Degrees (6 decimal places).
-   */
-  function formatDecimalDegrees(lat, lon) {
-    const latStr = Number(lat).toFixed(6);
-    const lonStr = Number(lon).toFixed(6);
-    return 'Lat: ' + latStr + ', Lon: ' + lonStr;
-  }
-
-  /**
-   * UTM zone from longitude (1–60).
-   */
+  /** UTM-Zone aus Längengrad (1-60). */
   function getZone(lon) {
     return Math.floor((lon + 180) / 6) + 1;
   }
 
-  /**
-   * Central meridian of zone in degrees.
-   */
+  /** Zentralmeridian der Zone in Grad. */
   function getCentralMeridian(zone) {
     return (zone - 1) * 6 - 180 + 3;
   }
 
-  /**
-   * Meridian arc M from equator to lat (in metres). WGS84.
-   */
+  /** Meridianbogen vom Äquator bis lat (Meter). */
   function meridianArc(latRad) {
     const a = WGS84.a;
     const f = WGS84.f;
@@ -62,10 +42,8 @@
     return a * (c0 * latRad - c2 * Math.sin(2 * latRad) + c4 * Math.sin(4 * latRad) - c6 * Math.sin(6 * latRad));
   }
 
-  /**
-   * Lat/Lon (degrees) → UTM (zone, hemisphere, easting, northing). WGS84.
-   */
-  function latLonToUtm(lat, lon) {
+  /** Lat/Lon (Grad) -> { zone, hemisphere, easting, northing }. */
+  function convert(lat, lon) {
     const zone = Math.max(1, Math.min(60, getZone(lon)));
     const lon0 = getCentralMeridian(zone) * DEG2RAD;
     const latRad = toRad(lat);
@@ -93,16 +71,12 @@
     const M0 = 0;
 
     const x = UTM_K0 * N * (A + (1 - T + C) * A3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A5 / 120);
-    let y = UTM_K0 * (M - M0 + N * tanLat * (A2 / 2 + (5 - T + 9 * C + 4 * C * C) * A4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A6 / 720));
+    const y = UTM_K0 * (M - M0 + N * tanLat * (A2 / 2 + (5 - T + 9 * C + 4 * C * C) * A4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A6 / 720));
 
     const easting = UTM_FE + x;
     let northing = y;
     const hemisphere = lat >= 0 ? 'N' : 'S';
-    if (lat < 0) {
-      northing += UTM_FN_SOUTH;
-    } else {
-      northing += UTM_FN_NORTH;
-    }
+    northing += lat < 0 ? UTM_FN_SOUTH : UTM_FN_NORTH;
 
     return {
       zone: zone,
@@ -112,17 +86,11 @@
     };
   }
 
-  /**
-   * Output as text for UTM.
-   */
-  function formatUtm(lat, lon) {
-    const u = latLonToUtm(lat, lon);
+  function format(u) {
     return 'Zone ' + u.zone + u.hemisphere + '\nEasting: ' + u.easting + ' m\nNorthing: ' + u.northing + ' m';
   }
 
-  global.GeoConvert = {
-    formatDecimalDegrees: formatDecimalDegrees,
-    latLonToUtm: latLonToUtm,
-    formatUtm: formatUtm
-  };
+  const api = { id: 'utm', label: 'UTM', convert: convert, format: format };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else (global.GeoParts = global.GeoParts || {}).utm = api;
 })(typeof window !== 'undefined' ? window : this);

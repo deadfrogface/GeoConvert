@@ -1,0 +1,86 @@
+[
+ {
+  "lat": 52.52,
+  "lon": 13.405,
+  "dd": "Lat: 52.520000, Lon: 13.405000",
+  "utm": "Zone 33N\nEasting: 391779.26 m\nNorthing: 5820072.16 m",
+  "obj": {
+   "zone": 33,
+   "hemisphere": "N",
+   "easting": 391779.26,
+   "northing": 5820072.16
+  }
+ },
+ {
+  "lat": -33.8688,
+  "lon": 151.2093,
+  "dd": "Lat: -33.868800, Lon: 151.209300",
+  "utm": "Zone 56S\nEasting: 334368.63 m\nNorthing: 6250948.35 m",
+  "obj": {
+   "zone": 56,
+   "hemisphere": "S",
+   "easting": 334368.63,
+   "northing": 6250948.35
+  }
+ },
+ {
+  "lat": 0,
+  "lon": 0,
+  "dd": "Lat: 0.000000, Lon: 0.000000",
+  "utm": "Zone 31N\nEasting: 166021.44 m\nNorthing: 0 m",
+  "obj": {
+   "zone": 31,
+   "hemisphere": "N",
+   "easting": 166021.44,
+   "northing": 0
+  }
+ },
+ {
+  "lat": 89.9,
+  "lon": -179.9,
+  "dd": "Lat: 89.900000, Lon: -179.900000",
+  "utm": "Zone 1N\nEasting: 499435.13 m\nNorthing: 9986814.31 m",
+  "obj": {
+   "zone": 1,
+   "hemisphere": "N",
+   "easting": 499435.13,
+   "northing": 9986814.31
+  }
+ },
+ {
+  "lat": -90,
+  "lon": 180,
+  "dd": "Lat: -90.000000, Lon: 180.000000",
+  "utm": "Zone 60S\nEasting: 500000 m\nNorthing: 2035.06 m",
+  "obj": {
+   "zone": 60,
+   "hemisphere": "S",
+   "easting": 500000,
+   "northing": 2035.06
+  }
+ },
+ {
+  "lat": 48.8584,
+  "lon": 2.2945,
+  "dd": "Lat: 48.858400, Lon: 2.294500",
+  "utm": "Zone 31N\nEasting: 448252 m\nNorthing: 5411954.91 m",
+  "obj": {
+   "zone": 31,
+   "hemisphere": "N",
+   "easting": 448252,
+   "northing": 5411954.91
+  }
+ },
+ {
+  "lat": 35.6762,
+  "lon": 139.6503,
+  "dd": "Lat: 35.676200, Lon: 139.650300",
+  "utm": "Zone 54N\nEasting: 377855.78 m\nNorthing: 3948874.39 m",
+  "obj": {
+   "zone": 54,
+   "hemisphere": "N",
+   "easting": 377855.78,
+   "northing": 3948874.39
+  }
+ }
+]
