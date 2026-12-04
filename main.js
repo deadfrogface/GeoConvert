@@ -8,13 +8,18 @@ function createWindow() {
     show: false,
     webPreferences: {
       nodeIntegration: false,
-      contextIsolation: true
+      contextIsolation: true,
+      sandbox: true
     }
   });
 
   win.once('ready-to-show', () => {
     win.show();
   });
+
+  // Keine Navigation und keine neuen Fenster: die App zeigt nur ihre eigene Seite.
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
   win.loadFile(path.join(__dirname, 'index.html'));
 }

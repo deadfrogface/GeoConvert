@@ -1,15 +1,23 @@
 {
   "project": "GeoConvert",
   "stage": "Veröffentlicht",
-  "updated": "2026-11-27T09:07:00.000Z",
-  "now": "Version 1.0.1 ist fertig; gerade keine aktive Arbeit.",
+  "updated": "2026-12-04T12:00:00.000Z",
+  "now": "Umbau \"Systeme trennen\": Umrechnung als Modul, Tests, Electron-Schutz (PR offen, nicht gemergt).",
   "version": "1.0.1",
-  "next": [],
+  "next": [
+    "PR claude/systeme-trennen prüfen und mergen",
+    "Weitere Formate (z. B. Grad/Minuten/Sekunden) als formats/<id>.js andocken"
+  ],
   "blockers": [],
   "tagline": "Koordinaten umrechnen (WGS84 → Dezimalgrad oder UTM), lokal unter Windows.",
   "color": "#8c837a",
   "icon": "lucide:map",
   "log": [
+    {
+      "date": "2026-12-04",
+      "summary": "Systeme getrennt: modules/geo (Formate dd/utm, Eingabe), Renderer nur Ansicht, 9 Tests inkl. Abhängigkeits-Test, Electron sandbox/CSP/Navigation gesperrt, ARCHITECTURE.md.",
+      "by": "Claude Code"
+    },
     {
       "date": "2026-11-27",
       "summary": "Statusdatei für DFF Studios angelegt (Stand, nächste Schritte, Aussehen).",
